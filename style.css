@@ -2,13 +2,13 @@
            01. Токены
            ========================================================== */
         :root {
-            --bg:        #FAF6EF;
+            --bg:        #e3ffb7;
             --surface:   #FFFFFF;
             --surface-2: #F3EDE2;
             --ink:       #26332D;
             --muted:     #66716A;
-            --green:     #1E4D40;
-            --green-2:   #163B31;
+            --green:     #2a5045;
+            --green-2:   #03241b;
             --green-soft:#E4EEE7;
             --brass:     #B98A4E;
             --brass-soft:#E9D9BE;
