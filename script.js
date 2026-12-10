@@ -66,25 +66,28 @@
         window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
         window.addEventListener('resize', function () { if (window.innerWidth >= 980) setMenu(false); });
 
-        /* ==========================================================
-           Плавный скролл к якорям
-           ========================================================== */
-        var scrollRaf = null;
-        function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-        function glideTo(el) {
-            var start = window.pageYOffset;
-            var end = el.getBoundingClientRect().top + start - 68 - 14;
-            var dist = end - start;
-            if (!MOTION_OK || Math.abs(dist) < 2) { window.scrollTo(0, end); return; }
-            var dur = clamp(Math.abs(dist) * .5, 500, 1100), t0 = performance.now();
-            cancelAnimationFrame(scrollRaf);
-            function step(now) {
-                var p = clamp((now - t0) / dur, 0, 1);
-                window.scrollTo(0, start + dist * easeInOut(p));
-                if (p < 1) scrollRaf = requestAnimationFrame(step);
-            }
-            scrollRaf = requestAnimationFrame(step);
-        }
+        /* Плавный скролл: один источник правды — этот rAF-цикл.
+   easeOut: движение начинается сразу, без «мёртвой зоны». */
+var scrollRaf = null;
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+function glideTo(el) {
+    cancelAnimationFrame(scrollRaf);
+    var start = window.pageYOffset;
+    var end = el.getBoundingClientRect().top + start - 68 - 14;
+    var dist = end - start;
+
+    if (!MOTION_OK || Math.abs(dist) < 2) { window.scrollTo(0, end); return; }
+
+    var dur = clamp(Math.abs(dist) * .4, 350, 800);
+    var t0 = performance.now();
+
+    function step(now) {
+        var p = clamp((now - t0) / dur, 0, 1);
+        window.scrollTo(0, start + dist * easeOutCubic(p));
+        if (p < 1) scrollRaf = requestAnimationFrame(step);
+    }
+    scrollRaf = requestAnimationFrame(step);
+}
         $$('a[href^="#"]').forEach(function (a) {
             a.addEventListener('click', function (e) {
                 var hash = a.getAttribute('href');

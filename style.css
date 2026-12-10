@@ -27,12 +27,8 @@
             --header-h: 68px;
         }
 
-        /* ==========================================================
-           02. База — mobile-first
-           ========================================================== */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        html.menu-open { overflow: hidden; }
+html.menu-open { overflow: hidden; }
 
         body {
             font-family: var(--sans);
