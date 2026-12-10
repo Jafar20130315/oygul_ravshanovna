@@ -29,6 +29,10 @@
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html.menu-open { overflow: hidden; }
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
 
         body {
             font-family: var(--sans);
