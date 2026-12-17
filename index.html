@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ойгул Равшановна - Табиб, Онг ости мутахассиси, Парапсихолог</title>
     <meta name="theme-color" content="#FAF6EF">
+    <!-- CSP-минимум: GitHub Pages не отдаёт заголовки, поэтому хотя бы мета.
+         Запрещаем плагины, подмену <base> и отправку форм на чужой домен.
+         script-src намеренно не зажимаем — сломается Яндекс.Метрика. -->
+    <meta http-equiv="Content-Security-Policy"
+        content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="./style.css">
 
@@ -342,13 +347,14 @@
                         <div class="form-row">
                             <div class="field">
                                 <label for="f-name">Исмингиз</label>
-                                <input id="f-name" name="name" type="text" autocomplete="name"
+                                <!-- maxlength зеркалит лимиты воркера: лишнее не улетит на сервер -->
+                                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80"
                                     placeholder="Исмингизни киритинг" required>
                             </div>
                             <div class="field">
                                 <label for="f-phone">Телефон / Telegram</label>
                                 <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                                    placeholder="+998 XX XXX XX XX" required>
+                                    maxlength="40" placeholder="+998 XX XXX XX XX" required>
                             </div>
                         </div>
                         <div class="field">
@@ -408,8 +414,8 @@
         <div class="wrap">
             <p class="footer-name">Ойгул Равшановна</p>
             <p class="footer-role">Парапсихолог, Онг ости мутахассиси.</p>
-            <a class="footer-tg" href="https://t.me/psixolog_Oygul_Ravshanovna" target="_blank" rel="noopener"
-                aria-label="Telegram">
+            <a class="footer-tg" href="https://t.me/psixolog_Oygul_Ravshanovna" target="_blank"
+                rel="noopener noreferrer" aria-label="Telegram">
                 <img src="./images/telegram.png" alt="Telegram" width="20px" height="20px">
             </a>
             <p class="footer-copy">© 2026 Барча ҳуқуқлар ҳимояланган.</p>
